@@ -1,10 +1,9 @@
-const CACHE_NAME = "white-laundry-customer-v1";
+const CACHE_NAME = "white-laundry-customer-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./customer.html",
   "./manifest-customer.json",
-  "./logo"
+  "./logo.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -68,11 +67,4 @@ self.addEventListener("fetch", (event) => {
         .catch(async () => {
           const cached = await caches.match(request);
           if (cached) return cached;
-          if (request.mode === "navigate") {
-            return (await caches.match("./index.html")) || (await caches.match("./customer.html"));
-          }
-          return new Response("", { status: 503, statusText: "Service Unavailable" });
-        })
-    );
-  }
-});
+          if (request
