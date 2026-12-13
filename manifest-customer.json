@@ -1,7 +1,7 @@
 {
   "name": "White Laundry — وايت لاندري | طلب خدمة المغسلة ومتابعة طلباتي",
   "short_name": "وايت لاندري",
-  "description": "خدمة عناية فندقية بالملابس والمفروشات والستائر مع متابعة حالة الطلب لحظة بلحظة",
+  "description": "واجهة الزبون لطلب خدمات الغسيل والستائر ومتابعة حالة الطلبات لحظة بلحظة",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -12,13 +12,13 @@
   "theme_color": "#0c1d36",
   "icons": [
     {
-      "src": "./logo",
+      "src": "./logo.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./logo",
+      "src": "./logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
