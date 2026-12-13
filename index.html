@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Laundry Pro — طلب خدمة المغسلة للزبائن</title>
+  <title>Laundry Pro — طلب خدمة المغسلة ومتابعة طلباتي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -20,8 +20,14 @@
       --text: #0f213a;
       --muted: #5c6d84;
       --border: #e4decb;
-      --success: #157347;
-      --success-bg: #ecfdf3;
+      --pending: #c26a0a;
+      --pending-bg: #fff6eb;
+      --washing: #0b69c7;
+      --washing-bg: #eef6ff;
+      --ready: #0e8a6d;
+      --ready-bg: #ebfaf6;
+      --delivered: #157347;
+      --delivered-bg: #ecfdf3;
       --danger: #b42318;
       --danger-bg: #fef3f2;
       --shadow-hotel: 0 14px 36px rgba(12, 29, 54, 0.08);
@@ -50,7 +56,7 @@
     .page-shell {
       max-width: 1020px;
       margin: 0 auto;
-      padding: 22px 16px 64px;
+      padding: 22px 16px 68px;
     }
 
     /* الترويسة الفندقية */
@@ -112,7 +118,6 @@
     .brand-title {
       font-size: 1.5rem;
       font-weight: 800;
-      letter-spacing: 0.2px;
       color: #ffffff;
     }
 
@@ -173,7 +178,6 @@
       background: linear-gradient(135deg, var(--ivory-warm), #e9e2d0);
       display: grid;
       place-items: center;
-      position: relative;
     }
 
     .hero-photo img {
@@ -229,13 +233,15 @@
       margin-bottom: 6px;
     }
 
-    /* البطاقة الرئيسية للنموذج */
-    .order-card {
+    /* البطاقات */
+    .order-card,
+    .tracker-section {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       padding: 26px 24px;
       box-shadow: var(--shadow-hotel);
+      margin-bottom: 24px;
     }
 
     .section-heading {
@@ -514,7 +520,7 @@
       padding: 11px 20px;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -556,7 +562,13 @@
       background: var(--ivory-warm);
     }
 
-    /* تنبيه الأخطاء وبطاقة التأكيد بعد نجاح الإرسال */
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      border-radius: 10px;
+    }
+
+    /* تنبيه الأخطاء وبطاقة التأكيد */
     .error-banner {
       display: none;
       background: var(--danger-bg);
@@ -575,10 +587,10 @@
 
     .confirmation-card {
       display: none;
-      background: var(--success-bg);
+      background: var(--delivered-bg);
       border: 1px solid #abefc6;
       border-radius: var(--radius-xl);
-      padding: 24px;
+      padding: 22px 24px;
       margin-bottom: 22px;
       box-shadow: var(--shadow-soft);
       animation: fadeInUp 0.25s ease;
@@ -594,38 +606,298 @@
     }
 
     .confirmation-title {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 800;
-      color: var(--success);
+      color: var(--delivered);
       margin-bottom: 6px;
     }
 
     .confirmation-text {
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       color: #14532d;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .confirmation-meta {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid #abefc6;
       border-radius: var(--radius-md);
       padding: 12px 16px;
       font-size: 0.88rem;
       color: var(--navy);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 10px;
+    }
+
+    /* قسم سجل طلباتي ومتابعة الحالة */
+    .tracker-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tracker-subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .auto-sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ready);
+      background: var(--ready-bg);
+      border: 1px solid #b5ece0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
+
+    .phone-lookup-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      align-items: center;
+    }
+
+    .phone-lookup-input {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .phone-lookup-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(198, 156, 77, 0.22);
+    }
+
+    .my-orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .my-order-item {
+      border: 1px solid var(--border);
+      background: var(--ivory);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .my-order-item:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-soft);
+      background: #ffffff;
+    }
+
+    .order-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .order-num-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .order-code {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .order-date {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .status-pill.st-pending {
+      background: var(--pending-bg);
+      color: var(--pending);
+      border: 1px solid #ffd5a1;
+    }
+
+    .status-pill.st-washing {
+      background: var(--washing-bg);
+      color: var(--washing);
+      border: 1px solid #bddcff;
+    }
+
+    .status-pill.st-ready {
+      background: var(--ready-bg);
+      color: var(--ready);
+      border: 1px solid #a6e6d7;
+    }
+
+    .status-pill.st-delivered {
+      background: var(--delivered-bg);
+      color: var(--delivered);
+      border: 1px solid #a6f4c5;
+    }
+
+    .order-item-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .order-pieces-line {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* شريط تتبع الحالة التفاعلي ذو المراحل الأربع */
+    .progress-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      position: relative;
+    }
+
+    .track-step {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 9px 8px;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .track-step .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      margin: 0 auto 5px;
+      transition: all 0.25s ease;
+    }
+
+    .track-step .step-ar {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      display: block;
+      line-height: 1.3;
+    }
+
+    .track-step .step-en {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #8b9bb0;
+      display: block;
+    }
+
+    .track-step.done {
+      border-color: #93c5fd;
+      background: #f4f9ff;
+    }
+
+    .track-step.done .step-dot {
+      background: var(--washing);
+    }
+
+    .track-step.done .step-ar {
+      color: var(--navy);
+    }
+
+    .track-step.current.stage-0 {
+      border-color: var(--pending);
+      background: var(--pending-bg);
+      box-shadow: 0 0 0 2px rgba(194, 106, 10, 0.15);
+    }
+    .track-step.current.stage-0 .step-dot { background: var(--pending); transform: scale(1.25); }
+    .track-step.current.stage-0 .step-ar { color: var(--pending); }
+
+    .track-step.current.stage-1 {
+      border-color: var(--washing);
+      background: var(--washing-bg);
+      box-shadow: 0 0 0 2px rgba(11, 105, 199, 0.15);
+    }
+    .track-step.current.stage-1 .step-dot { background: var(--washing); transform: scale(1.25); }
+    .track-step.current.stage-1 .step-ar { color: var(--washing); }
+
+    .track-step.current.stage-2 {
+      border-color: var(--ready);
+      background: var(--ready-bg);
+      box-shadow: 0 0 0 2px rgba(14, 138, 109, 0.15);
+    }
+    .track-step.current.stage-2 .step-dot { background: var(--ready); transform: scale(1.25); }
+    .track-step.current.stage-2 .step-ar { color: var(--ready); }
+
+    .track-step.current.stage-3 {
+      border-color: var(--delivered);
+      background: var(--delivered-bg);
+      box-shadow: 0 0 0 2px rgba(21, 115, 71, 0.15);
+    }
+    .track-step.current.stage-3 .step-dot { background: var(--delivered); transform: scale(1.25); }
+    .track-step.current.stage-3 .step-ar { color: var(--delivered); }
+
+    .empty-tracker {
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--ivory);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
     }
 
     @media (max-width: 680px) {
       .page-shell {
-        padding: 14px 12px 48px;
+        padding: 14px 12px 52px;
       }
       .hotel-header,
-      .order-card {
-        padding: 18px 16px;
+      .order-card,
+      .tracker-section {
+        padding: 18px 15px;
       }
       .hero-suite {
         grid-template-columns: 1fr;
@@ -635,6 +907,9 @@
       }
       .brand-title {
         font-size: 1.25rem;
+      }
+      .progress-track {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
   </style>
@@ -680,8 +955,8 @@
         <div class="hero-fallback">عناية فندقية راقية</div>
       </div>
       <div class="hero-copy">
-        <span class="gold-pill">طلب مباشر وسريع</span>
-        <h2>أرسل طلب الغسيل والكوي بخطوات بسيطة</h2>
+        <span class="gold-pill">طلب فوري ومتابعة مباشرة</span>
+        <h2>أرسل طلب الغسيل وتابع حالته لحظة بلحظة</h2>
         <p>
           اختر القطع المطلوبة، وحدد طريقة الاستلام والدفع عبر التطبيق (<strong>شام كاش</strong> أو
           <strong>سيريتل كاش</strong>)، مع عرض الأسعار بالليرة السورية (ل.س) أو الدولار الأمريكي ($).
@@ -693,7 +968,7 @@
     <section class="confirmation-card" id="confirmationCard" aria-live="polite">
       <div class="confirmation-title">تم استلام طلبك بنجاح!</div>
       <p class="confirmation-text" id="confirmationSummaryText">
-        تم تسجيل طلبك في نظام المغسلة وسيتم تجهيزه وفق اختيارك.
+        تم تسجيل طلبك وحفظ رقم هاتفك تلقائياً لمتابعة حالة الطلب أسفل الصفحة.
       </p>
       <div class="confirmation-meta" id="confirmationDetailsBox"></div>
       <button type="button" class="btn btn-gold" id="btnNewOrder">إرسال طلب جديد</button>
@@ -779,10 +1054,50 @@
         </div>
       </form>
     </main>
+
+    <!-- قسم سجل طلباتي ومتابعة الحالة -->
+    <section class="tracker-section" id="myOrdersSection" aria-label="سجل طلباتي ومتابعة الحالة">
+      <div class="tracker-top">
+        <div>
+          <h2 class="section-heading" style="margin-bottom: 4px;">سجل طلباتي ومتابعة الحالة</h2>
+          <p class="tracker-subtitle">يعرض طلباتك المرتبطة برقم هاتفك ويتحدّث تلقائياً عند تغيير حالة الطلب من الإدارة</p>
+          <div class="auto-sync-badge" id="autoSyncStatus">
+            <span>●</span>
+            <span id="autoSyncText">تحديث تلقائي نشط كل 6 ثوانٍ</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-navy btn-sm" id="btnRefreshMyOrders">
+          <span>🔄</span>
+          <span>تحديث الحالة</span>
+        </button>
+      </div>
+
+      <div class="phone-lookup-bar">
+        <input
+          type="tel"
+          id="lookupPhoneInput"
+          class="phone-lookup-input"
+          placeholder="أدخل رقم الهاتف لعرض أو تصفية طلباتك (مثال: 0944123456)..."
+          aria-label="البحث برقم الهاتف"
+        />
+        <button type="button" class="btn btn-gold btn-sm" id="btnLookupPhone">عرض طلباتي</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnClearLookup">مسح الرقم المحفوظ</button>
+      </div>
+
+      <div class="my-orders-list" id="myOrdersList">
+        <div class="empty-tracker">أدخل رقم هاتفك أو أرسل طلباً جديداً ليتم حفظه وعرض حالته هنا.</div>
+      </div>
+    </section>
   </div>
 
   <script>
     const ORDERS_ENDPOINT = "https://laundry-pro-c1588-default-rtdb.firebaseio.com/orders.json";
+
+    const STORAGE_PHONE_KEY = "lp_customer_saved_phone";
+    const STORAGE_ORDER_IDS_KEY = "lp_customer_saved_order_ids";
+    const STORAGE_CURRENCY_KEY = "lp_customer_currency";
+    const AUTO_REFRESH_INTERVAL_MS = 6000;
 
     const PIECES = [
       {
@@ -852,9 +1167,20 @@
     // طرق الدفع المتاحة عبر التطبيق: شام كاش وسيريتل كاش فقط
     const ALLOWED_PAYMENTS = ["شام كاش", "سيريتل كاش"];
 
-    let selectedCurrency = CURRENCIES[localStorage.getItem("lp_customer_currency")]
-      ? localStorage.getItem("lp_customer_currency")
+    // مراحل الحالة المتسلسلة الأربعة
+    const STATUS_STAGES = [
+      { key: "pending", ar: "قيد الانتظار", en: "Pending", pillClass: "st-pending" },
+      { key: "washing", ar: "قيد الغسيل", en: "Washing", pillClass: "st-washing" },
+      { key: "ready", ar: "جاهز للتسليم", en: "Ready", pillClass: "st-ready" },
+      { key: "delivered", ar: "تم التسليم", en: "Delivered", pillClass: "st-delivered" }
+    ];
+
+    let selectedCurrency = CURRENCIES[localStorage.getItem(STORAGE_CURRENCY_KEY)]
+      ? localStorage.getItem(STORAGE_CURRENCY_KEY)
       : "SYP";
+
+    let latestCustomerOrders = [];
+    let isFetchingOrders = false;
 
     const currencySelect = document.getElementById("currencySelect");
     const piecesGrid = document.getElementById("piecesGrid");
@@ -867,11 +1193,51 @@
     const btnNewOrder = document.getElementById("btnNewOrder");
     const btnClearForm = document.getElementById("btnClearForm");
     const btnSubmitCustomerOrder = document.getElementById("btnSubmitCustomerOrder");
+    const lookupPhoneInput = document.getElementById("lookupPhoneInput");
+    const btnLookupPhone = document.getElementById("btnLookupPhone");
+    const btnClearLookup = document.getElementById("btnClearLookup");
+    const btnRefreshMyOrders = document.getElementById("btnRefreshMyOrders");
+    const myOrdersList = document.getElementById("myOrdersList");
+    const autoSyncText = document.getElementById("autoSyncText");
 
     function onImageError(imgEl, boxId) {
       const box = document.getElementById(boxId);
       if (box) box.classList.add("img-failed");
       if (imgEl) imgEl.onerror = null;
+    }
+
+    function normalizePhone(phone) {
+      return String(phone || "").replace(/\s+/g, "").replace(/^00/, "+").trim();
+    }
+
+    function getSavedPhone() {
+      return normalizePhone(localStorage.getItem(STORAGE_PHONE_KEY) || "");
+    }
+
+    function saveCustomerPhone(phone) {
+      const clean = normalizePhone(phone);
+      if (clean) {
+        localStorage.setItem(STORAGE_PHONE_KEY, clean);
+      }
+    }
+
+    function getSavedOrderIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_ORDER_IDS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveOrderIdToLocal(firebaseId) {
+      if (!firebaseId) return;
+      const ids = getSavedOrderIds();
+      if (!ids.includes(firebaseId)) {
+        ids.unshift(firebaseId);
+        localStorage.setItem(STORAGE_ORDER_IDS_KEY, JSON.stringify(ids.slice(0, 50)));
+      }
     }
 
     function formatPrice(amountUSD, currencyCode = selectedCurrency) {
@@ -1010,9 +1376,13 @@
       totalDisplay.textContent = formatPrice(computeTotalUSD());
     }
 
-    function resetCustomerForm() {
+    function resetCustomerForm(preserveSavedPhone = true) {
       hideError();
+      const savedPhone = preserveSavedPhone ? getSavedPhone() : "";
       customerOrderForm.reset();
+      if (savedPhone) {
+        document.getElementById("customerPhone").value = savedPhone;
+      }
       const defaultRadio = document.querySelector('input[name="paymentMethod"][value="شام كاش"]');
       if (defaultRadio) defaultRadio.checked = true;
       document.querySelectorAll("#paymentChoices .payment-card").forEach((c, idx) => {
@@ -1032,12 +1402,176 @@
         .replace(/"/g, "&quot;");
     }
 
+    function resolveStageIndex(statusValue) {
+      const normalized = String(statusValue || "").trim().toLowerCase();
+      if (normalized.includes("delivered") || normalized.includes("تم التسليم") || normalized.includes("مسلم")) {
+        return 3;
+      }
+      if (normalized.includes("ready") || normalized.includes("جاهز")) {
+        return 2;
+      }
+      if (normalized.includes("washing") || normalized.includes("غسيل") || normalized.includes("معالجة")) {
+        return 1;
+      }
+      return 0;
+    }
+
+    function formatOrderTimestamp(ts) {
+      if (!ts) return "";
+      try {
+        return new Date(Number(ts)).toLocaleString("ar-SY", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function renderCustomerOrders(orders) {
+      const activeLookupPhone = normalizePhone(lookupPhoneInput.value || getSavedPhone());
+      const savedOrderIds = getSavedOrderIds();
+
+      if (!activeLookupPhone && savedOrderIds.length === 0) {
+        myOrdersList.innerHTML = `
+          <div class="empty-tracker">
+            أدخل رقم هاتفك في حقل البحث أعلاه أو أرسل طلبك الأول ليتم حفظه وعرض حالته هنا تلقائياً.
+          </div>
+        `;
+        return;
+      }
+
+      const matchingOrders = orders.filter((order) => {
+        const orderPhone = normalizePhone(order.customerPhone);
+        const byPhone = activeLookupPhone && orderPhone === activeLookupPhone;
+        const bySavedId = !activeLookupPhone && savedOrderIds.includes(order.firebaseKey);
+        return byPhone || bySavedId;
+      });
+
+      if (matchingOrders.length === 0) {
+        myOrdersList.innerHTML = `
+          <div class="empty-tracker">
+            لا توجد طلبات مسجلة لرقم الهاتف (${escapeText(activeLookupPhone)}) حالياً.
+          </div>
+        `;
+        return;
+      }
+
+      myOrdersList.innerHTML = matchingOrders.map((order) => {
+        const stageIdx = resolveStageIndex(order.status);
+        const currentStage = STATUS_STAGES[stageIdx];
+        const paymentLabel = ALLOWED_PAYMENTS.includes(order.paymentMethod)
+          ? order.paymentMethod
+          : "شام كاش";
+        const piecesSummary = Array.isArray(order.items) && order.items.length
+          ? order.items.map((item) => `${escapeText(item.name)} (${item.qty})`).join("، ")
+          : "خدمة عامة";
+        const dateText = formatOrderTimestamp(order.createdAt);
+
+        const trackStepsHtml = STATUS_STAGES.map((st, idx) => {
+          const isDone = idx < stageIdx;
+          const isCurrent = idx === stageIdx;
+          const cls = [
+            "track-step",
+            isDone ? "done" : "",
+            isCurrent ? `current stage-${idx}` : ""
+          ].filter(Boolean).join(" ");
+
+          return `
+            <div class="${cls}">
+              <span class="step-dot"></span>
+              <span class="step-ar">${st.ar}</span>
+              <span class="step-en">${st.en}</span>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="my-order-item" data-order-id="${escapeText(order.firebaseKey)}">
+            <div class="order-item-head">
+              <div class="order-num-group">
+                <span class="order-code">طلب #${escapeText(order.orderNumber || order.firebaseKey.slice(-6))}</span>
+                ${dateText ? `<span class="order-date">${escapeText(dateText)}</span>` : ""}
+              </div>
+              <span class="status-pill ${currentStage.pillClass}">
+                ${currentStage.ar} (${currentStage.en})
+              </span>
+            </div>
+
+            <div class="order-item-meta">
+              <div><strong>الزبون:</strong> ${escapeText(order.customerName)}</div>
+              <div><strong>الجوال:</strong> ${escapeText(order.customerPhone)}</div>
+              <div><strong>الخدمة:</strong> ${escapeText(order.serviceType)}</div>
+              <div><strong>طريقة الدفع:</strong> ${escapeText(paymentLabel)}</div>
+              <div><strong>الإجمالي:</strong> ${escapeText(formatPrice(order.totalUSD || 0))}</div>
+            </div>
+
+            <div class="order-pieces-line">
+              <strong>القطع:</strong> ${piecesSummary}
+              ${order.notes ? ` — <strong>ملاحظة:</strong> ${escapeText(order.notes)}` : ""}
+            </div>
+
+            <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="${stageIdx + 1}" aria-label="مراحل حالة الطلب">
+              ${trackStepsHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function syncCustomerOrdersFromFirebase(isAuto = false) {
+      if (isFetchingOrders) return;
+      isFetchingOrders = true;
+
+      if (!isAuto) {
+        btnRefreshMyOrders.disabled = true;
+        autoSyncText.textContent = "جاري تحديث الحالة من قاعدة البيانات...";
+      }
+
+      try {
+        const res = await fetch(`${ORDERS_ENDPOINT}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("Failed to load orders");
+        const data = await res.json();
+
+        if (!data) {
+          latestCustomerOrders = [];
+        } else {
+          latestCustomerOrders = Object.entries(data)
+            .map(([firebaseKey, val]) => ({
+              firebaseKey,
+              ...(val || {})
+            }))
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        }
+
+        renderCustomerOrders(latestCustomerOrders);
+
+        const nowTime = new Date().toLocaleTimeString("ar-SY", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+        autoSyncText.textContent = `تحديث تلقائي كل 6 ثوانٍ — آخر تحديث: ${nowTime}`;
+      } catch (err) {
+        if (!isAuto) {
+          autoSyncText.textContent = "تعذر التحديث الآن — سيتم المحاولة تلقائياً";
+        }
+      } finally {
+        isFetchingOrders = false;
+        btnRefreshMyOrders.disabled = false;
+      }
+    }
+
     customerOrderForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       hideError();
 
       const customerName = document.getElementById("customerName").value.trim();
-      const customerPhone = document.getElementById("customerPhone").value.trim();
+      const rawPhone = document.getElementById("customerPhone").value.trim();
+      const customerPhone = normalizePhone(rawPhone);
       const serviceType = document.getElementById("serviceType").value;
       const pickupOption = document.getElementById("pickupOption").value;
       const paymentMethod = getChosenPaymentMethod();
@@ -1058,7 +1592,7 @@
       const orderNumber = `LP-${Math.floor(100000 + Math.random() * 900000)}`;
       const orderData = {
         orderNumber,
-        source: "customer.html",
+        source: "index.html-customer",
         customerName,
         customerPhone,
         serviceType,
@@ -1086,17 +1620,29 @@
           throw new Error("Network error while saving order");
         }
 
+        const createdResult = await response.json();
+        const returnedFirebaseId = createdResult && createdResult.name ? createdResult.name : "";
+
+        // حفظ رقم الهاتف ومعرف الطلب في localStorage تلقائياً
+        saveCustomerPhone(customerPhone);
+        if (returnedFirebaseId) {
+          saveOrderIdToLocal(returnedFirebaseId);
+        }
+
+        lookupPhoneInput.value = customerPhone;
+
         const formattedTotal = formatPrice(totalUSD);
-        confirmationSummaryText.textContent = `شكراً لك يا ${customerName}، تم تسجيل طلبك برقم (${orderNumber}) بنجاح.`;
+        confirmationSummaryText.textContent = `شكراً لك يا ${customerName}، تم تسجيل طلبك برقم (${orderNumber}) وحفظ رقم هاتفك لمتابعة الحالة تلقائياً.`;
         confirmationDetailsBox.innerHTML = `
           <div><strong>رقم الطلب:</strong> ${escapeText(orderNumber)}</div>
+          <div><strong>رقم الجوال:</strong> ${escapeText(customerPhone)}</div>
           <div><strong>طريقة الدفع:</strong> ${escapeText(paymentMethod)}</div>
-          <div><strong>الخدمة:</strong> ${escapeText(serviceType)}</div>
           <div><strong>الإجمالي:</strong> ${escapeText(formattedTotal)}</div>
         `;
 
-        resetCustomerForm();
+        resetCustomerForm(true);
         confirmationCard.classList.add("show");
+        await syncCustomerOrdersFromFirebase(false);
         confirmationCard.scrollIntoView({ behavior: "smooth", block: "start" });
       } catch (err) {
         showError("تعذر إرسال الطلب حالياً. يرجى التحقق من الاتصال بالإنترنت والمحاولة مرة أخرى.");
@@ -1108,31 +1654,83 @@
 
     btnNewOrder.addEventListener("click", () => {
       confirmationCard.classList.remove("show");
-      resetCustomerForm();
+      resetCustomerForm(true);
       document.getElementById("customerName").focus();
     });
 
     btnClearForm.addEventListener("click", () => {
       confirmationCard.classList.remove("show");
-      resetCustomerForm();
+      resetCustomerForm(true);
+    });
+
+    btnLookupPhone.addEventListener("click", async () => {
+      const entered = normalizePhone(lookupPhoneInput.value);
+      if (entered) {
+        saveCustomerPhone(entered);
+        lookupPhoneInput.value = entered;
+      }
+      renderCustomerOrders(latestCustomerOrders);
+      await syncCustomerOrdersFromFirebase(false);
+    });
+
+    lookupPhoneInput.addEventListener("keydown", async (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const entered = normalizePhone(lookupPhoneInput.value);
+        if (entered) {
+          saveCustomerPhone(entered);
+          lookupPhoneInput.value = entered;
+        }
+        renderCustomerOrders(latestCustomerOrders);
+        await syncCustomerOrdersFromFirebase(false);
+      }
+    });
+
+    btnLookupPhone && lookupPhoneInput.addEventListener("input", () => {
+      renderCustomerOrders(latestCustomerOrders);
+    });
+
+    btnClearLookup.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_PHONE_KEY);
+      localStorage.removeItem(STORAGE_ORDER_IDS_KEY);
+      lookupPhoneInput.value = "";
+      renderCustomerOrders(latestCustomerOrders);
+    });
+
+    btnRefreshMyOrders.addEventListener("click", () => {
+      syncCustomerOrdersFromFirebase(false);
     });
 
     currencySelect.value = selectedCurrency;
     currencySelect.addEventListener("change", (e) => {
       const next = e.target.value;
       selectedCurrency = CURRENCIES[next] ? next : "SYP";
-      localStorage.setItem("lp_customer_currency", selectedCurrency);
+      localStorage.setItem(STORAGE_CURRENCY_KEY, selectedCurrency);
       renderPieces();
       refreshTotal();
+      renderCustomerOrders(latestCustomerOrders);
     });
 
     document.getElementById("serviceType").addEventListener("change", refreshTotal);
     document.getElementById("pickupOption").addEventListener("change", refreshTotal);
 
-    // تهيئة الواجهة
+    // تهيئة الصفحة واسترجاع رقم الهاتف المحفوظ تلقائياً
     bindPaymentCards();
     renderPieces();
     refreshTotal();
+
+    const initialSavedPhone = getSavedPhone();
+    if (initialSavedPhone) {
+      lookupPhoneInput.value = initialSavedPhone;
+      document.getElementById("customerPhone").value = initialSavedPhone;
+    }
+
+    syncCustomerOrdersFromFirebase(false);
+    setInterval(() => {
+      if (!document.hidden) {
+        syncCustomerOrdersFromFirebase(true);
+      }
+    }, AUTO_REFRESH_INTERVAL_MS);
   </script>
 </body>
 </html>
