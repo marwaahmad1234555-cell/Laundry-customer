@@ -372,7 +372,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
       gap: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .piece-card {
@@ -491,6 +491,46 @@
       color: var(--navy);
     }
 
+    /* ملخص القطع المختارة قبل الإرسال */
+    .selected-summary-box {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px 16px;
+      margin-bottom: 22px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .selected-summary-title {
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .selected-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .selected-chip {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .selected-empty {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
     /* طرق الدفع: شام كاش والدفع عند التسليم كاش فقط */
     .payment-block {
       margin-bottom: 24px;
@@ -549,7 +589,7 @@
       background: var(--gold-tint);
       border: 1px solid rgba(198, 156, 77, 0.45);
       border-radius: var(--radius-lg);
-      padding: 15px 16px;
+      padding: 14px 16px;
       font-size: 0.89rem;
       color: var(--text);
     }
@@ -557,7 +597,6 @@
     .payment-instructions {
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: 10px;
     }
 
     .sham-ref-box {
@@ -748,7 +787,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
       background: var(--ivory);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -772,6 +811,13 @@
       outline: none;
       border-color: var(--navy);
       box-shadow: 0 0 0 3px rgba(198, 156, 77, 0.22);
+    }
+
+    .active-filter-caption {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 14px;
     }
 
     .my-orders-list {
@@ -854,6 +900,27 @@
       background: var(--delivered-bg);
       color: var(--delivered);
       border: 1px solid #a6f4c5;
+    }
+
+    .collection-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    .collection-pill.done {
+      background: var(--delivered-bg);
+      color: var(--delivered);
+      border: 1px solid #a6f4c5;
+    }
+
+    .collection-pill.wait {
+      background: var(--pending-bg);
+      color: var(--pending);
+      border: 1px solid #ffd5a1;
     }
 
     .order-item-meta {
@@ -1011,7 +1078,7 @@
         </div>
         <div>
           <h1 class="brand-title">White Laundry — وايت لاندري</h1>
-          <p class="brand-tagline">خدمة عناية فندقية بالملابس والمفروشات</p>
+          <p class="brand-tagline">خدمة عناية فندقية بالملابس والمفروشات والستائر</p>
         </div>
       </div>
 
@@ -1048,11 +1115,11 @@
     </section>
 
     <!-- بطاقة العرض الفندقي للمصبغة -->
-    <section class="hero-suite" aria-label="خدمة العناية بالملابس في وايت لاندري">
+    <section class="hero-suite" aria-label="خدمة العناية بالملابس والستائر في وايت لاندري">
       <div class="hero-photo" id="customerHeroPhoto">
         <img
           src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=460&q=80"
-          alt="غسيل وكوي احترافي في وايت لاندري"
+          alt="غسيل وكوي احترافي للملابس والستائر في وايت لاندري"
           loading="lazy"
           onerror="onImageError(this, 'customerHeroPhoto')"
         />
@@ -1062,7 +1129,7 @@
         <span class="gold-pill">White Laundry — وايت لاندري</span>
         <h2>أرسل طلب الغسيل وتابع حالته لحظة بلحظة</h2>
         <p>
-          اختر القطع المطلوبة، وحدد طريقة الاستلام والدفع (<strong>شام كاش</strong> أو
+          اختر القطع المطلوبة بما فيها <strong>الستائر</strong>، وحدد طريقة الاستلام والدفع (<strong>شام كاش</strong> أو
           <strong>الدفع عند التسليم كاش</strong>)، مع عرض الأسعار بالليرة السورية (ل.س) أو الدولار الأمريكي ($).
         </p>
       </div>
@@ -1118,6 +1185,14 @@
         <h2 class="section-heading">اختر القطع والكميات</h2>
         <div class="items-grid" id="piecesGrid"></div>
 
+        <!-- ملخص القطع المختارة -->
+        <div class="selected-summary-box" id="selectedSummaryBox">
+          <div class="selected-summary-title">ملخص القطع المختارة:</div>
+          <div class="selected-chips" id="selectedSummaryChips">
+            <span class="selected-empty">لم يتم اختيار أي قطع بعد</span>
+          </div>
+        </div>
+
         <!-- طرق الدفع: شام كاش والدفع عند التسليم كاش فقط -->
         <div class="payment-block">
           <h2 class="section-heading">طريقة الدفع *</h2>
@@ -1139,7 +1214,7 @@
             </label>
           </div>
 
-          <div class="payment-details-panel" id="paymentDetailsPanel">
+          <div class="payment-details-panel">
             <div class="payment-instructions" id="paymentInstructionsText"></div>
             <div class="field sham-ref-box" id="shamReferenceBox">
               <label for="shamCashReference">رقم مرجع التحويل / ملاحظة شام كاش (اختياري)</label>
@@ -1154,7 +1229,7 @@
 
         <div class="field">
           <label for="customerNotes">ملاحظات إضافية (اختياري)</label>
-          <textarea id="customerNotes" rows="2" placeholder="أي تعليمات خاصة بالأقمشة أو موعد الاستلام..."></textarea>
+          <textarea id="customerNotes" rows="2" placeholder="أي تعليمات خاصة بالأقمشة أو الستائر أو موعد الاستلام..."></textarea>
         </div>
 
         <div class="checkout-bar">
@@ -1176,7 +1251,7 @@
       <div class="tracker-top">
         <div>
           <h2 class="section-heading" style="margin-bottom: 4px;">سجل طلباتي ومتابعة الحالة</h2>
-          <p class="tracker-subtitle">يعرض طلباتك المرتبطة برقم هاتفك ويتحدّث تلقائياً عند تغيير حالة الطلب من الإدارة</p>
+          <p class="tracker-subtitle">يعرض حصراً الطلبات المطابقة لرقم هاتفك ويتحدّث تلقائياً عند تغيير حالة الطلب من الإدارة</p>
           <div class="auto-sync-badge" id="autoSyncStatus">
             <span>●</span>
             <span id="autoSyncText">تحديث تلقائي نشط كل 6 ثوانٍ</span>
@@ -1194,15 +1269,18 @@
           type="tel"
           id="lookupPhoneInput"
           class="phone-lookup-input"
-          placeholder="أدخل رقم الهاتف لعرض أو تصفية طلباتك (مثال: 0944123456)..."
+          placeholder="أدخل رقم هاتفك للبحث عن طلباتك (مثال: 0944517470)..."
           aria-label="البحث برقم الهاتف"
         />
-        <button type="button" class="btn btn-gold btn-sm" id="btnLookupPhone">عرض طلباتي</button>
-        <button type="button" class="btn btn-ghost btn-sm" id="btnClearLookup">مسح الرقم المحفوظ</button>
+        <button type="button" class="btn btn-gold btn-sm" id="btnSearchPhone">بحث</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnRestoreSavedPhone">الرقم المحفوظ</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnClearLookup">تفريغ</button>
       </div>
 
+      <div class="active-filter-caption" id="activeFilterCaption"></div>
+
       <div class="my-orders-list" id="myOrdersList">
-        <div class="empty-tracker">أدخل رقم هاتفك أو أرسل طلباً جديداً ليتم حفظه وعرض حالته هنا.</div>
+        <div class="empty-tracker">أدخل رقم هاتفك واضغط "بحث" لعرض طلباتك وحالتها.</div>
       </div>
     </section>
   </div>
@@ -1215,13 +1293,14 @@
     const STORAGE_CURRENCY_KEY = "wl_customer_currency";
     const AUTO_REFRESH_INTERVAL_MS = 6000;
 
+    // قائمة الخدمات والقطع (مع خدمة "الستائر" بدلاً من "ثوب")
     const PIECES = [
       {
-        id: "thobe",
-        name: "ثوب",
-        priceUSD: 2.5,
-        fallbackLabel: "ثوب",
-        img: "https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=220&q=75"
+        id: "curtains",
+        name: "الستائر",
+        priceUSD: 7.5,
+        fallbackLabel: "الستائر",
+        img: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=220&q=75"
       },
       {
         id: "shirt",
@@ -1297,9 +1376,11 @@
 
     let latestCustomerOrders = [];
     let isFetchingOrders = false;
+    let manualClearedFilter = false;
 
     const currencySelect = document.getElementById("currencySelect");
     const piecesGrid = document.getElementById("piecesGrid");
+    const selectedSummaryChips = document.getElementById("selectedSummaryChips");
     const totalDisplay = document.getElementById("totalDisplay");
     const customerOrderForm = document.getElementById("customerOrderForm");
     const errorBanner = document.getElementById("errorBanner");
@@ -1313,8 +1394,10 @@
     const shamReferenceBox = document.getElementById("shamReferenceBox");
     const shamCashReferenceInput = document.getElementById("shamCashReference");
     const lookupPhoneInput = document.getElementById("lookupPhoneInput");
-    const btnLookupPhone = document.getElementById("btnLookupPhone");
+    const btnSearchPhone = document.getElementById("btnSearchPhone");
+    const btnRestoreSavedPhone = document.getElementById("btnRestoreSavedPhone");
     const btnClearLookup = document.getElementById("btnClearLookup");
+    const activeFilterCaption = document.getElementById("activeFilterCaption");
     const btnRefreshMyOrders = document.getElementById("btnRefreshMyOrders");
     const myOrdersList = document.getElementById("myOrdersList");
     const autoSyncText = document.getElementById("autoSyncText");
@@ -1325,16 +1408,34 @@
       if (imgEl) imgEl.onerror = null;
     }
 
-    function normalizePhone(phone) {
-      return String(phone || "").replace(/\s+/g, "").replace(/^00/, "+").trim();
+    /**
+     * توحيد صيغة أرقام الهاتف للمقارنة الصارمة:
+     * يزيل المسافات والرموز والشرطات، ويوحّد الصيغ السورية الشائعة (9630... أو 00963... أو +963...) إلى 09XXXXXXXX
+     */
+    function canonicalizePhone(rawPhone) {
+      let digits = String(rawPhone || "")
+        .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632))
+        .replace(/[^\d]/g, "");
+
+      if (!digits) return "";
+
+      if (digits.startsWith("00963") && digits.length >= 14) {
+        digits = "0" + digits.slice(5);
+      } else if (digits.startsWith("963") && digits.length >= 12) {
+        digits = "0" + digits.slice(3);
+      } else if (digits.startsWith("9") && digits.length === 9) {
+        digits = "0" + digits;
+      }
+
+      return digits;
     }
 
     function getSavedPhone() {
-      return normalizePhone(localStorage.getItem(STORAGE_PHONE_KEY) || "");
+      return canonicalizePhone(localStorage.getItem(STORAGE_PHONE_KEY) || "");
     }
 
     function saveCustomerPhone(phone) {
-      const clean = normalizePhone(phone);
+      const clean = canonicalizePhone(phone);
       if (clean) {
         localStorage.setItem(STORAGE_PHONE_KEY, clean);
       }
@@ -1495,6 +1596,16 @@
       return list;
     }
 
+    function renderSelectedSummary(items) {
+      if (!items || items.length === 0) {
+        selectedSummaryChips.innerHTML = `<span class="selected-empty">لم يتم اختيار أي قطع بعد</span>`;
+        return;
+      }
+      selectedSummaryChips.innerHTML = items.map((item) =>
+        `<span class="selected-chip">${escapeText(item.name)} × ${item.qty} — ${escapeText(formatPrice(item.subtotalUSD))}</span>`
+      ).join("");
+    }
+
     function computeTotalUSD() {
       const items = collectPieces();
       const baseUSD = items.reduce((sum, item) => sum + item.subtotalUSD, 0);
@@ -1510,6 +1621,8 @@
     }
 
     function refreshTotal() {
+      const items = collectPieces();
+      renderSelectedSummary(items);
       totalDisplay.textContent = formatPrice(computeTotalUSD());
       updatePaymentPanel();
     }
@@ -1570,30 +1683,38 @@
       }
     }
 
-    function renderCustomerOrders(orders) {
-      const activeLookupPhone = normalizePhone(lookupPhoneInput.value || getSavedPhone());
-      const savedOrderIds = getSavedOrderIds();
+    function getEffectiveFilterPhone() {
+      const typedCanonical = canonicalizePhone(lookupPhoneInput.value);
+      if (typedCanonical) return typedCanonical;
+      if (manualClearedFilter) return "";
+      return getSavedPhone();
+    }
 
-      if (!activeLookupPhone && savedOrderIds.length === 0) {
+    function renderCustomerOrders(orders) {
+      const targetPhone = getEffectiveFilterPhone();
+
+      if (!targetPhone) {
+        activeFilterCaption.textContent = "لم يتم تحديد رقم هاتف للبحث حالياً — لن يتم عرض طلبات لأرقام أخرى.";
         myOrdersList.innerHTML = `
           <div class="empty-tracker">
-            أدخل رقم هاتفك في حقل البحث أعلاه أو أرسل طلبك الأول ليتم حفظه وعرض حالته هنا تلقائياً.
+            أدخل رقم هاتفك في حقل البحث أعلاه واضغط "بحث" لعرض الطلبات العائدة لرقمك فقط.
           </div>
         `;
         return;
       }
 
+      activeFilterCaption.textContent = `النتائج المعروضة حصراً لرقم الهاتف الموحّد: ${targetPhone}`;
+
+      // فلترة صارمة بتطابق رقم الهاتف الموحّد فقط
       const matchingOrders = orders.filter((order) => {
-        const orderPhone = normalizePhone(order.customerPhone);
-        const byPhone = activeLookupPhone && orderPhone === activeLookupPhone;
-        const bySavedId = !activeLookupPhone && savedOrderIds.includes(order.firebaseKey);
-        return byPhone || bySavedId;
+        const orderCanonicalPhone = canonicalizePhone(order.customerPhone);
+        return Boolean(orderCanonicalPhone) && orderCanonicalPhone === targetPhone;
       });
 
       if (matchingOrders.length === 0) {
         myOrdersList.innerHTML = `
           <div class="empty-tracker">
-            لا توجد طلبات مسجلة لرقم الهاتف (${escapeText(activeLookupPhone)}) حالياً.
+            لم يتم العثور على أي طلبات مسجلة لرقم الهاتف (${escapeText(targetPhone)}). تأكد من صحة الرقم أو أرسل طلباً جديداً.
           </div>
         `;
         return;
@@ -1602,12 +1723,20 @@
       myOrdersList.innerHTML = matchingOrders.map((order) => {
         const stageIdx = resolveStageIndex(order.status);
         const currentStage = STATUS_STAGES[stageIdx];
-        const paymentLabel = ALLOWED_PAYMENTS.includes(order.paymentMethod)
-          ? order.paymentMethod
-          : "شام كاش";
-        const refText = order.paymentMethod === "شام كاش" && order.paymentReference
+        const isCOD = order.paymentMethod === "الدفع عند التسليم كاش";
+        const paymentLabel = isCOD ? "الدفع عند التسليم كاش" : "شام كاش";
+        const refText = !isCOD && order.paymentReference
           ? ` — مرجع: ${escapeText(order.paymentReference)}`
           : "";
+
+        let collectionBadge = "";
+        if (isCOD) {
+          const collected = Boolean(order.cashCollected || order.paymentCollected);
+          collectionBadge = collected
+            ? `<span class="collection-pill done">تم تأكيد التحصيل كاش</span>`
+            : `<span class="collection-pill wait">بانتظار التحصيل كاش</span>`;
+        }
+
         const piecesSummary = Array.isArray(order.items) && order.items.length
           ? order.items.map((item) => `${escapeText(item.name)} (${item.qty})`).join("، ")
           : "خدمة عامة";
@@ -1647,7 +1776,7 @@
               <div><strong>الزبون:</strong> ${escapeText(order.customerName)}</div>
               <div><strong>الجوال:</strong> ${escapeText(order.customerPhone)}</div>
               <div><strong>الخدمة:</strong> ${escapeText(order.serviceType)}</div>
-              <div><strong>طريقة الدفع:</strong> ${escapeText(paymentLabel)}${refText}</div>
+              <div><strong>طريقة الدفع:</strong> ${escapeText(paymentLabel)}${refText} ${collectionBadge}</div>
               <div><strong>الإجمالي:</strong> ${escapeText(formatPrice(order.totalUSD || 0))}</div>
             </div>
 
@@ -1713,7 +1842,7 @@
 
       const customerName = document.getElementById("customerName").value.trim();
       const rawPhone = document.getElementById("customerPhone").value.trim();
-      const customerPhone = normalizePhone(rawPhone);
+      const customerPhone = canonicalizePhone(rawPhone);
       const serviceType = document.getElementById("serviceType").value;
       const pickupOption = document.getElementById("pickupOption").value;
       const paymentMethod = getChosenPaymentMethod();
@@ -1745,6 +1874,7 @@
         pickupOption,
         paymentMethod,
         paymentReference,
+        cashCollected: false,
         currency: selectedCurrency,
         items,
         notes,
@@ -1775,14 +1905,18 @@
           saveOrderIdToLocal(returnedFirebaseId);
         }
 
+        manualClearedFilter = false;
         lookupPhoneInput.value = customerPhone;
 
         const formattedTotal = formatPrice(totalUSD);
+        const itemsSummaryText = items.map((i) => `${i.name} (${i.qty})`).join("، ");
         const refDisplay = paymentReference ? ` (${escapeText(paymentReference)})` : "";
+
         confirmationSummaryText.textContent = `شكراً لك يا ${customerName}، تم تسجيل طلبك لدى وايت لاندري برقم (${orderNumber}) وحفظ رقم هاتفك لمتابعة الحالة تلقائياً.`;
         confirmationDetailsBox.innerHTML = `
           <div><strong>رقم الطلب:</strong> ${escapeText(orderNumber)}</div>
           <div><strong>رقم الجوال:</strong> ${escapeText(customerPhone)}</div>
+          <div><strong>القطع:</strong> ${escapeText(itemsSummaryText)}</div>
           <div><strong>طريقة الدفع:</strong> ${escapeText(paymentMethod)}${refDisplay}</div>
           <div><strong>الإجمالي:</strong> ${escapeText(formattedTotal)}</div>
         `;
@@ -1810,36 +1944,41 @@
       resetCustomerForm(true);
     });
 
-    btnLookupPhone.addEventListener("click", async () => {
-      const entered = normalizePhone(lookupPhoneInput.value);
-      if (entered) {
-        saveCustomerPhone(entered);
-        lookupPhoneInput.value = entered;
+    async function executePhoneSearch() {
+      const enteredCanonical = canonicalizePhone(lookupPhoneInput.value);
+      if (enteredCanonical) {
+        manualClearedFilter = false;
+        lookupPhoneInput.value = enteredCanonical;
+        saveCustomerPhone(enteredCanonical);
       }
       renderCustomerOrders(latestCustomerOrders);
       await syncCustomerOrdersFromFirebase(false);
-    });
+    }
+
+    btnSearchPhone.addEventListener("click", executePhoneSearch);
 
     lookupPhoneInput.addEventListener("keydown", async (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
-        const entered = normalizePhone(lookupPhoneInput.value);
-        if (entered) {
-          saveCustomerPhone(entered);
-          lookupPhoneInput.value = entered;
-        }
-        renderCustomerOrders(latestCustomerOrders);
-        await syncCustomerOrdersFromFirebase(false);
+        await executePhoneSearch();
       }
     });
 
-    lookupPhoneInput.addEventListener("input", () => {
+    btnRestoreSavedPhone.addEventListener("click", async () => {
+      const saved = getSavedPhone();
+      if (!saved) {
+        activeFilterCaption.textContent = "لا يوجد رقم هاتف محفوظ على هذا الجهاز حالياً.";
+        myOrdersList.innerHTML = `<div class="empty-tracker">أدخل رقم هاتفك في حقل البحث واضغط "بحث".</div>`;
+        return;
+      }
+      manualClearedFilter = false;
+      lookupPhoneInput.value = saved;
       renderCustomerOrders(latestCustomerOrders);
+      await syncCustomerOrdersFromFirebase(false);
     });
 
     btnClearLookup.addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_PHONE_KEY);
-      localStorage.removeItem(STORAGE_ORDER_IDS_KEY);
+      manualClearedFilter = true;
       lookupPhoneInput.value = "";
       renderCustomerOrders(latestCustomerOrders);
     });
@@ -1861,7 +2000,7 @@
     document.getElementById("serviceType").addEventListener("change", refreshTotal);
     document.getElementById("pickupOption").addEventListener("change", refreshTotal);
 
-    // تهيئة الصفحة واسترجاع رقم الهاتف المحفوظ تلقائياً
+    // تهيئة الصفحة واسترجاع الرقم المحفوظ إن وُجد
     bindPaymentCards();
     renderPieces();
     refreshTotal();
