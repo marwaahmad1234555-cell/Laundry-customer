@@ -1,6 +1,6 @@
 {
   "name": "White Laundry — وايت لاندري | طلب خدمة المغسلة ومتابعة طلباتي",
-  "short_name": "وايت لاندري",
+  "short_name": "white Laundry",
   "description": "واجهة الزبون لطلب خدمات الغسيل والستائر ومتابعة حالة الطلبات لحظة بلحظة",
   "start_url": "./index.html",
   "scope": "./",
