@@ -1069,6 +1069,11 @@
       }
     }
   </style>
+  <link rel="manifest" href="./manifest-customer.json">
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
 </head>
 <body>
   <div class="page-shell">
