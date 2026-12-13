@@ -1070,10 +1070,13 @@
     }
   </style>
   <link rel="manifest" href="./manifest-customer.json">
-<script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
 </head>
 <body>
   <div class="page-shell">
@@ -1081,7 +1084,7 @@
     <header class="hotel-header">
       <div class="brand-group">
         <div class="brand-frame" id="customerBrandFrame">
-          <img src="logo" alt="White Laundry Logo" class="logo" onerror="onImageError(this, 'customerBrandFrame')" />
+          <img src="./logo" alt="White Laundry Logo" class="logo" onerror="onImageError(this, 'customerBrandFrame')" />
           <div class="brand-fallback">WL</div>
         </div>
         <div>
