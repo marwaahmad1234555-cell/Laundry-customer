@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Laundry Pro — طلب خدمة المغسلة ومتابعة طلباتي</title>
+  <title>White Laundry — وايت لاندري | طلب خدمة المغسلة ومتابعة طلباتي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -72,7 +72,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
     }
 
     .brand-group {
@@ -108,7 +108,7 @@
       display: none;
       color: var(--gold-light);
       font-weight: 800;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
     }
 
     .brand-frame.img-failed .brand-fallback {
@@ -116,7 +116,7 @@
     }
 
     .brand-title {
-      font-size: 1.5rem;
+      font-size: 1.48rem;
       font-weight: 800;
       color: #ffffff;
     }
@@ -153,6 +153,68 @@
       font-weight: 800;
       font-size: 0.88rem;
       cursor: pointer;
+    }
+
+    /* شريط العنوان والتواصل في الأعلى */
+    .contact-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 14px 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .contact-block {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .contact-label {
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .contact-value {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .phone-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .call-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-tint);
+      color: var(--navy);
+      border: 1px solid rgba(198, 156, 77, 0.55);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-decoration: none;
+      direction: ltr;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .call-chip:hover {
+      background: var(--ivory-warm);
+      transform: translateY(-1px);
     }
 
     /* بطاقة العرض الفندقي للمصبغة */
@@ -429,15 +491,16 @@
       color: var(--navy);
     }
 
-    /* طرق الدفع عبر التطبيق: شام كاش وسيريتل كاش فقط */
+    /* طرق الدفع: شام كاش والدفع عند التسليم كاش فقط */
     .payment-block {
       margin-bottom: 24px;
     }
 
     .payment-choices {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
+      margin-bottom: 12px;
     }
 
     .payment-card {
@@ -480,6 +543,25 @@
     .payment-sub {
       font-size: 0.8rem;
       color: var(--muted);
+    }
+
+    .payment-details-panel {
+      background: var(--gold-tint);
+      border: 1px solid rgba(198, 156, 77, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+      font-size: 0.89rem;
+      color: var(--text);
+    }
+
+    .payment-instructions {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .sham-ref-box {
+      margin-top: 10px;
     }
 
     /* ملخص الإجمالي والإرسال */
@@ -776,7 +858,7 @@
 
     .order-item-meta {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
       font-size: 0.86rem;
       color: var(--text);
@@ -798,7 +880,6 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      position: relative;
     }
 
     .track-step {
@@ -922,14 +1003,14 @@
         <div class="brand-frame" id="customerBrandFrame">
           <img
             src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=240&q=80"
-            alt="شعار خدمة المغسلة Laundry Pro"
+            alt="شعار White Laundry — وايت لاندري"
             loading="lazy"
             onerror="onImageError(this, 'customerBrandFrame')"
           />
-          <div class="brand-fallback">LP</div>
+          <div class="brand-fallback">WL</div>
         </div>
         <div>
-          <h1 class="brand-title">Laundry Pro</h1>
+          <h1 class="brand-title">White Laundry — وايت لاندري</h1>
           <p class="brand-tagline">خدمة عناية فندقية بالملابس والمفروشات</p>
         </div>
       </div>
@@ -943,30 +1024,53 @@
       </div>
     </header>
 
-    <!-- بطاقة تعريفية بصرية للزبون -->
-    <section class="hero-suite" aria-label="خدمة العناية بالملابس">
+    <!-- العنوان والتواصل في الأعلى -->
+    <section class="contact-strip" aria-label="العنوان وأرقام التواصل">
+      <div class="contact-block">
+        <span class="contact-label">العنوان:</span>
+        <span class="contact-value">سوريا ـ دمشق ـ داريا ـ جانب جامع البشير</span>
+      </div>
+
+      <div class="contact-block">
+        <span class="contact-label">للتواصل والاستفسار:</span>
+        <div class="phone-links">
+          <a href="tel:0944517470" class="call-chip" aria-label="اتصال مباشر على الرقم 0944517470">
+            <span>📞</span>
+            <span>0944517470</span>
+          </a>
+          <span class="contact-value">ـ</span>
+          <a href="tel:0985057749" class="call-chip" aria-label="اتصال مباشر على الرقم 0985057749">
+            <span>📞</span>
+            <span>0985057749</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- بطاقة العرض الفندقي للمصبغة -->
+    <section class="hero-suite" aria-label="خدمة العناية بالملابس في وايت لاندري">
       <div class="hero-photo" id="customerHeroPhoto">
         <img
           src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=460&q=80"
-          alt="غسيل وكوي احترافي للملابس"
+          alt="غسيل وكوي احترافي في وايت لاندري"
           loading="lazy"
           onerror="onImageError(this, 'customerHeroPhoto')"
         />
-        <div class="hero-fallback">عناية فندقية راقية</div>
+        <div class="hero-fallback">وايت لاندري — عناية فندقية</div>
       </div>
       <div class="hero-copy">
-        <span class="gold-pill">طلب فوري ومتابعة مباشرة</span>
+        <span class="gold-pill">White Laundry — وايت لاندري</span>
         <h2>أرسل طلب الغسيل وتابع حالته لحظة بلحظة</h2>
         <p>
-          اختر القطع المطلوبة، وحدد طريقة الاستلام والدفع عبر التطبيق (<strong>شام كاش</strong> أو
-          <strong>سيريتل كاش</strong>)، مع عرض الأسعار بالليرة السورية (ل.س) أو الدولار الأمريكي ($).
+          اختر القطع المطلوبة، وحدد طريقة الاستلام والدفع (<strong>شام كاش</strong> أو
+          <strong>الدفع عند التسليم كاش</strong>)، مع عرض الأسعار بالليرة السورية (ل.س) أو الدولار الأمريكي ($).
         </p>
       </div>
     </section>
 
     <!-- رسالة تأكيد واضحة بعد نجاح الإرسال مع زر إرسال طلب جديد -->
     <section class="confirmation-card" id="confirmationCard" aria-live="polite">
-      <div class="confirmation-title">تم استلام طلبك بنجاح!</div>
+      <div class="confirmation-title">تم استلام طلبك بنجاح لدى وايت لاندري!</div>
       <p class="confirmation-text" id="confirmationSummaryText">
         تم تسجيل طلبك وحفظ رقم هاتفك تلقائياً لمتابعة حالة الطلب أسفل الصفحة.
       </p>
@@ -1014,25 +1118,37 @@
         <h2 class="section-heading">اختر القطع والكميات</h2>
         <div class="items-grid" id="piecesGrid"></div>
 
-        <!-- طرق الدفع عبر التطبيق: شام كاش وسيريتل كاش فقط -->
+        <!-- طرق الدفع: شام كاش والدفع عند التسليم كاش فقط -->
         <div class="payment-block">
-          <h2 class="section-heading">طريقة الدفع عبر التطبيق *</h2>
-          <div class="payment-choices" id="paymentChoices" role="radiogroup" aria-label="طريقة الدفع عبر التطبيق">
+          <h2 class="section-heading">طريقة الدفع *</h2>
+          <div class="payment-choices" id="paymentChoices" role="radiogroup" aria-label="طريقة الدفع">
             <label class="payment-card active" data-method="شام كاش">
               <input type="radio" name="paymentMethod" value="شام كاش" checked />
               <div>
                 <div class="payment-name">شام كاش</div>
-                <div class="payment-sub">دفع إلكتروني عبر تطبيق شام كاش</div>
+                <div class="payment-sub">تحويل إلكتروني عبر تطبيق شام كاش</div>
               </div>
             </label>
 
-            <label class="payment-card" data-method="سيريتل كاش">
-              <input type="radio" name="paymentMethod" value="سيريتل كاش" />
+            <label class="payment-card" data-method="الدفع عند التسليم كاش">
+              <input type="radio" name="paymentMethod" value="الدفع عند التسليم كاش" />
               <div>
-                <div class="payment-name">سيريتل كاش</div>
-                <div class="payment-sub">دفع إلكتروني عبر سيريتل كاش</div>
+                <div class="payment-name">الدفع عند التسليم كاش</div>
+                <div class="payment-sub">تحصيل نقدي عند تسليم الطلب</div>
               </div>
             </label>
+          </div>
+
+          <div class="payment-details-panel" id="paymentDetailsPanel">
+            <div class="payment-instructions" id="paymentInstructionsText"></div>
+            <div class="field sham-ref-box" id="shamReferenceBox">
+              <label for="shamCashReference">رقم مرجع التحويل / ملاحظة شام كاش (اختياري)</label>
+              <input
+                type="text"
+                id="shamCashReference"
+                placeholder="أدخل رقم عملية التحويل أو اسم المرسل إن وُجد..."
+              />
+            </div>
           </div>
         </div>
 
@@ -1094,9 +1210,9 @@
   <script>
     const ORDERS_ENDPOINT = "https://laundry-pro-c1588-default-rtdb.firebaseio.com/orders.json";
 
-    const STORAGE_PHONE_KEY = "lp_customer_saved_phone";
-    const STORAGE_ORDER_IDS_KEY = "lp_customer_saved_order_ids";
-    const STORAGE_CURRENCY_KEY = "lp_customer_currency";
+    const STORAGE_PHONE_KEY = "wl_customer_saved_phone";
+    const STORAGE_ORDER_IDS_KEY = "wl_customer_saved_order_ids";
+    const STORAGE_CURRENCY_KEY = "wl_customer_currency";
     const AUTO_REFRESH_INTERVAL_MS = 6000;
 
     const PIECES = [
@@ -1164,8 +1280,8 @@
       USD: { code: "USD", symbol: "$", name: "دولار أمريكي", rateFromUSD: 1 }
     };
 
-    // طرق الدفع المتاحة عبر التطبيق: شام كاش وسيريتل كاش فقط
-    const ALLOWED_PAYMENTS = ["شام كاش", "سيريتل كاش"];
+    // طرق الدفع المتاحة: شام كاش والدفع عند التسليم كاش فقط
+    const ALLOWED_PAYMENTS = ["شام كاش", "الدفع عند التسليم كاش"];
 
     // مراحل الحالة المتسلسلة الأربعة
     const STATUS_STAGES = [
@@ -1193,6 +1309,9 @@
     const btnNewOrder = document.getElementById("btnNewOrder");
     const btnClearForm = document.getElementById("btnClearForm");
     const btnSubmitCustomerOrder = document.getElementById("btnSubmitCustomerOrder");
+    const paymentInstructionsText = document.getElementById("paymentInstructionsText");
+    const shamReferenceBox = document.getElementById("shamReferenceBox");
+    const shamCashReferenceInput = document.getElementById("shamCashReference");
     const lookupPhoneInput = document.getElementById("lookupPhoneInput");
     const btnLookupPhone = document.getElementById("btnLookupPhone");
     const btnClearLookup = document.getElementById("btnClearLookup");
@@ -1267,6 +1386,23 @@
       return ALLOWED_PAYMENTS.includes(val) ? val : "شام كاش";
     }
 
+    function updatePaymentPanel() {
+      const method = getChosenPaymentMethod();
+      const currObj = CURRENCIES[selectedCurrency] || CURRENCIES.SYP;
+      const totalFormatted = formatPrice(computeTotalUSD());
+
+      if (method === "شام كاش") {
+        shamReferenceBox.style.display = "block";
+        paymentInstructionsText.textContent =
+          `الدفع عبر شام كاش: يمكنك إتمام التحويل بقيمة (${totalFormatted}) عبر تطبيق شام كاش، وإدخال رقم مرجع التحويل أو اسم المرسل اختيارياً في الحقل أدناه.`;
+      } else {
+        shamReferenceBox.style.display = "none";
+        shamCashReferenceInput.value = "";
+        paymentInstructionsText.textContent =
+          `الدفع عند التسليم كاش: سيتم تحصيل المبلغ نقداً (${totalFormatted}) بالعملة المختارة (${currObj.name} — ${currObj.symbol}) عند استلام أو تسليم الطلب.`;
+      }
+    }
+
     function bindPaymentCards() {
       const cards = document.querySelectorAll("#paymentChoices .payment-card");
       cards.forEach((card) => {
@@ -1275,6 +1411,7 @@
           if (input) input.checked = true;
           cards.forEach((c) => c.classList.remove("active"));
           card.classList.add("active");
+          updatePaymentPanel();
         });
       });
     }
@@ -1374,6 +1511,7 @@
 
     function refreshTotal() {
       totalDisplay.textContent = formatPrice(computeTotalUSD());
+      updatePaymentPanel();
     }
 
     function resetCustomerForm(preserveSavedPhone = true) {
@@ -1388,6 +1526,7 @@
       document.querySelectorAll("#paymentChoices .payment-card").forEach((c, idx) => {
         c.classList.toggle("active", idx === 0);
       });
+      shamCashReferenceInput.value = "";
       piecesGrid.querySelectorAll(".step-input").forEach((inp) => {
         inp.value = "0";
       });
@@ -1466,6 +1605,9 @@
         const paymentLabel = ALLOWED_PAYMENTS.includes(order.paymentMethod)
           ? order.paymentMethod
           : "شام كاش";
+        const refText = order.paymentMethod === "شام كاش" && order.paymentReference
+          ? ` — مرجع: ${escapeText(order.paymentReference)}`
+          : "";
         const piecesSummary = Array.isArray(order.items) && order.items.length
           ? order.items.map((item) => `${escapeText(item.name)} (${item.qty})`).join("، ")
           : "خدمة عامة";
@@ -1505,7 +1647,7 @@
               <div><strong>الزبون:</strong> ${escapeText(order.customerName)}</div>
               <div><strong>الجوال:</strong> ${escapeText(order.customerPhone)}</div>
               <div><strong>الخدمة:</strong> ${escapeText(order.serviceType)}</div>
-              <div><strong>طريقة الدفع:</strong> ${escapeText(paymentLabel)}</div>
+              <div><strong>طريقة الدفع:</strong> ${escapeText(paymentLabel)}${refText}</div>
               <div><strong>الإجمالي:</strong> ${escapeText(formatPrice(order.totalUSD || 0))}</div>
             </div>
 
@@ -1575,6 +1717,9 @@
       const serviceType = document.getElementById("serviceType").value;
       const pickupOption = document.getElementById("pickupOption").value;
       const paymentMethod = getChosenPaymentMethod();
+      const paymentReference = paymentMethod === "شام كاش"
+        ? shamCashReferenceInput.value.trim()
+        : "";
       const notes = document.getElementById("customerNotes").value.trim();
       const items = collectPieces();
       const totalUSD = computeTotalUSD();
@@ -1589,15 +1734,17 @@
         return;
       }
 
-      const orderNumber = `LP-${Math.floor(100000 + Math.random() * 900000)}`;
+      const orderNumber = `WL-${Math.floor(100000 + Math.random() * 900000)}`;
       const orderData = {
         orderNumber,
+        laundryName: "White Laundry — وايت لاندري",
         source: "index.html-customer",
         customerName,
         customerPhone,
         serviceType,
         pickupOption,
         paymentMethod,
+        paymentReference,
         currency: selectedCurrency,
         items,
         notes,
@@ -1623,7 +1770,6 @@
         const createdResult = await response.json();
         const returnedFirebaseId = createdResult && createdResult.name ? createdResult.name : "";
 
-        // حفظ رقم الهاتف ومعرف الطلب في localStorage تلقائياً
         saveCustomerPhone(customerPhone);
         if (returnedFirebaseId) {
           saveOrderIdToLocal(returnedFirebaseId);
@@ -1632,11 +1778,12 @@
         lookupPhoneInput.value = customerPhone;
 
         const formattedTotal = formatPrice(totalUSD);
-        confirmationSummaryText.textContent = `شكراً لك يا ${customerName}، تم تسجيل طلبك برقم (${orderNumber}) وحفظ رقم هاتفك لمتابعة الحالة تلقائياً.`;
+        const refDisplay = paymentReference ? ` (${escapeText(paymentReference)})` : "";
+        confirmationSummaryText.textContent = `شكراً لك يا ${customerName}، تم تسجيل طلبك لدى وايت لاندري برقم (${orderNumber}) وحفظ رقم هاتفك لمتابعة الحالة تلقائياً.`;
         confirmationDetailsBox.innerHTML = `
           <div><strong>رقم الطلب:</strong> ${escapeText(orderNumber)}</div>
           <div><strong>رقم الجوال:</strong> ${escapeText(customerPhone)}</div>
-          <div><strong>طريقة الدفع:</strong> ${escapeText(paymentMethod)}</div>
+          <div><strong>طريقة الدفع:</strong> ${escapeText(paymentMethod)}${refDisplay}</div>
           <div><strong>الإجمالي:</strong> ${escapeText(formattedTotal)}</div>
         `;
 
@@ -1686,7 +1833,7 @@
       }
     });
 
-    btnLookupPhone && lookupPhoneInput.addEventListener("input", () => {
+    lookupPhoneInput.addEventListener("input", () => {
       renderCustomerOrders(latestCustomerOrders);
     });
 
